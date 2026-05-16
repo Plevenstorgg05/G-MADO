@@ -1,0 +1,531 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing",
+    "routes": "Routes",
+    "booking": "Call Us",
+    "about": "About",
+    "contact": "Contact",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "badge": "UK ⇄ Bulgaria Transport Specialists",
+    "headline": "Your Belongings,\nDelivered With Care",
+    "subheadline": "Premium door-to-door transportation from the UK to Bulgaria and from Bulgaria to the UK. Luggage, furniture, appliances, and more — handled with professionalism and delivered safely.",
+    "cta_book": "Call to Book",
+    "cta_quote": "Get a Free Quote",
+    "trust_insured": "Fully Insured",
+    "trust_drivers": "Professional Drivers",
+    "trust_delivery": "Door-to-Door",
+    "trust_routes": "Regular Routes",
+    "no_transport_notice": "We do not transport humans or animals"
+  },
+  "services": {
+    "title": "What We Transport",
+    "subtitle": "Comprehensive door-to-door transportation services from the UK to Bulgaria and from Bulgaria to the UK",
+    "badge": "UK ⇄ Bulgaria Transport",
+    "book_this": "Call to Book",
+    "view_pricing": "View Pricing",
+    "also_title": "We Also Transport",
+    "also_subtitle": "Additional items we regularly handle",
+    "luggage": {
+      "title": "Luggage & Parcels",
+      "desc": "Safe and secure transportation of personal luggage, bags, and parcels of any size."
+    },
+    "furniture": {
+      "title": "Furniture",
+      "desc": "Expert handling of sofas, armchairs, wardrobes, and all household furniture pieces."
+    },
+    "mattresses": {
+      "title": "Mattresses",
+      "desc": "All mattress sizes transported with protective wrapping and careful handling."
+    },
+    "appliances": {
+      "title": "Appliances",
+      "desc": "Refrigerators, washing machines, ovens, and all household appliances transported safely."
+    },
+    "relocation": {
+      "title": "Student Relocation",
+      "desc": "Helping students move between UK universities and Bulgaria with ease and peace of mind."
+    },
+    "family": {
+      "title": "Family Moving",
+      "desc": "Complete family relocation services — we handle everything so you don't have to."
+    },
+    "luggage_includes": [
+      "All sizes of suitcases and bags",
+      "Boxes and parcels",
+      "Personal effects",
+      "Student belongings",
+      "Business samples"
+    ],
+    "furniture_includes": [
+      "Sofas and corner sofas",
+      "Armchairs and recliners",
+      "Wardrobes and cabinets",
+      "Tables and chairs",
+      "Shelving units"
+    ],
+    "mattresses_includes": [
+      "Single (80/200cm)",
+      "Double (135/200cm)",
+      "King Size (150/200cm)",
+      "Super King (200/200cm)",
+      "Memory foam & pocket spring"
+    ],
+    "appliances_includes": [
+      "Refrigerators & freezers",
+      "Washing machines & dryers",
+      "Dishwashers",
+      "Ovens & cookers",
+      "American-style fridge-freezers"
+    ],
+    "relocation_includes": [
+      "All luggage and personal items",
+      "Books and study materials",
+      "Electronics and laptops",
+      "Bedding and household items",
+      "Bicycle transport"
+    ],
+    "family_includes": [
+      "Complete household moves",
+      "All furniture categories",
+      "Appliances & white goods",
+      "Personal effects & luggage",
+      "Custom quotes for full moves"
+    ],
+    "also_items": [
+      { "label": "Bicycles", "note": "from £60" },
+      { "label": "Car Parts", "note": "from £20" },
+      { "label": "Baby Stroller", "note": "£50" },
+      { "label": "Office Chair", "note": "£50" },
+      { "label": "Standard Chair", "note": "£20" },
+      { "label": "Child Car Seat", "note": "£20" }
+    ]
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "A simple, transparent process designed around your convenience",
+    "step1_title": "Call Us",
+    "step1_desc": "Give us a call with your collection address, destination, and item details. We'll give you a price and confirm your booking straight away.",
+    "step2_title": "We Collect",
+    "step2_desc": "Our professional team arrives at your door on the agreed date. We carefully wrap, load, and secure your items.",
+    "step3_title": "We Deliver",
+    "step3_desc": "Your belongings are transported safely and delivered directly to the destination address in the UK or Bulgaria."
+  },
+  "trust": {
+    "title": "Why Thousands Trust G-MADO",
+    "subtitle": "Built on reliability, professionalism, and genuine care for every item we transport",
+    "insured_title": "Fully Insured Transport",
+    "insured_desc": "All shipments are covered by comprehensive insurance for your complete peace of mind.",
+    "experienced_title": "Experienced Drivers",
+    "experienced_desc": "Our drivers are professional, licensed, and experienced on the UK–Bulgaria route.",
+    "tracked_title": "Regular Scheduled Routes",
+    "tracked_desc": "Consistent, reliable departures every week — so you always know when your items arrive.",
+    "care_title": "Careful Handling",
+    "care_desc": "Every item is wrapped, secured, and treated with the same care as if it were our own."
+  },
+  "routes": {
+    "title": "Our Routes",
+    "subtitle": "Regular departures in both directions — UK to Bulgaria and Bulgaria to UK",
+    "uk_cities": "UK Collection Points",
+    "bg_cities": "Bulgarian Delivery Points",
+    "transit": "Transit Time",
+    "transit_days": "3 Days",
+    "badge": "Coverage",
+    "page_subtitle": "Regular departures from England, Wales, and Scotland to all major Bulgarian cities — and back.",
+    "collect_from_door": "We collect and deliver anywhere in the UK — England, Wales, and Scotland. Select your region below.",
+    "uk_anywhere_note": "We collect & deliver anywhere in the UK — Wales included",
+    "bg_anywhere_note": "We collect & deliver anywhere in Bulgaria — every city, town & village",
+    "england_tab": "England",
+    "scotland_tab": "Scotland",
+    "cities_suffix": "cities",
+    "stat_departures": "Weekly Departures from London",
+    "stat_cities": "UK & Bulgarian Cities",
+    "stat_transit": "Days Transit Time",
+    "stat_weeks": "Weeks Per Year",
+    "routes_label": "Route Map",
+    "popular_routes": "Popular Routes",
+    "popular_routes_subtitle": "Key city pairs — all others available on request",
+    "deliver_to_bg": "We collect and deliver anywhere in Bulgaria — every city, town, and village —",
+    "cities_covered": "cities covered",
+    "dont_see_town": "Don't see your exact town or village? No problem —",
+    "contact_us_msg": "We collect and deliver anywhere in Bulgaria. Call us to confirm.",
+    "freq_weekly": "Weekly",
+    "freq_2x": "2× weekly"
+  },
+  "pricing": {
+    "title": "Transparent Pricing",
+    "subtitle": "Clear, honest pricing with no hidden fees",
+    "appliances": "Appliances",
+    "furniture": "Furniture",
+    "mattresses": "Mattresses",
+    "other": "Other Items",
+    "handling": "+ handling",
+    "per_kg": "per kg",
+    "quote": "Price on Request",
+    "custom": "Custom Quote Available",
+    "cta": "Get Your Quote",
+    "badge": "Transparent Pricing",
+    "all": "All",
+    "notice": "All prices are for UK ⇄ Bulgaria transport. Prices include professional handling unless noted. Custom quotes available for bulk shipments or unusual items.",
+    "notice_link": "Contact us for a personalised quote.",
+    "custom_note": "Don't see your item listed? We transport almost anything.",
+    "custom_cta": "Request a Custom Quote",
+    "every_booking": "Every booking",
+    "always_included": "Always Included",
+    "ready_to_book": "Ready to ship?",
+    "ready_desc": "Call us directly and we'll confirm your price and collection date straight away.",
+    "ask_question": "Ask a Question",
+    "included": [
+      "Door-to-door collection & delivery throughout UK and Bulgaria",
+      "Professional protective wrapping for all items",
+      "Full transit insurance coverage",
+      "Scheduled weekly departures",
+      "24-hour booking confirmation",
+      "Real-time status updates at key stages",
+      "Careful handling by trained professionals"
+    ],
+    "preview_label": "Pricing",
+    "preview_custom_note": "Custom quotes available for large or unusual items",
+    "preview_every_booking": "Every booking includes",
+    "preview_whats_included": "What's always included",
+    "preview_included": [
+      "Door-to-door collection & delivery",
+      "Professional wrapping & protection",
+      "Full transit insurance",
+      "Scheduled weekly departures",
+      "Real-time status updates"
+    ],
+    "preview_view_full": "View Full Pricing"
+  },
+  "booking": {
+    "title": "Book Your Transport",
+    "subtitle": "Complete the form below and we'll confirm your booking within 24 hours",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "pickupAddress": "Collection Address",
+    "destinationAddress": "Delivery Address",
+    "itemCategory": "Item Category",
+    "itemDescription": "Item Description",
+    "numberOfItems": "Number of Items",
+    "weight": "Approximate Weight (kg)",
+    "preferredDate": "Preferred Collection Date",
+    "additionalNotes": "Additional Notes",
+    "submit": "Submit Booking",
+    "submitting": "Submitting...",
+    "success_title": "Booking Received!",
+    "success_desc": "Thank you! We've received your booking and will contact you within 24 hours to confirm.",
+    "badge": "Easy Booking",
+    "your_details": "Your Details",
+    "collection_delivery": "Collection & Delivery",
+    "item_details": "Item Details",
+    "select_category": "Select category",
+    "optional": "optional",
+    "legal": "By submitting you agree to our Terms & Conditions and Privacy Policy.",
+    "reference": "Reference:",
+    "new_booking": "New Booking",
+    "back_home": "Back to Home",
+    "categories": {
+      "LUGGAGE": "Luggage & Bags",
+      "FURNITURE": "Furniture",
+      "MATTRESS": "Mattress",
+      "APPLIANCE": "Appliance",
+      "PARCEL": "Parcel",
+      "BICYCLE": "Bicycle",
+      "CAR_PARTS": "Car Parts",
+      "OTHER": "Other"
+    }
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Have a question? We're here to help — reach out and we'll respond promptly.",
+    "name": "Your Name",
+    "email": "Email Address",
+    "phone": "Phone (optional)",
+    "subject": "Subject",
+    "message": "Your Message",
+    "submit": "Send Message",
+    "submitting": "Sending...",
+    "success": "Message sent! We'll get back to you shortly.",
+    "address_title": "Our Address",
+    "phone_title": "Phone",
+    "email_title": "Email",
+    "hours_title": "Working Hours",
+    "hours_value": "Mon–Sat: 8:00 – 20:00",
+    "badge": "Get In Touch",
+    "map_subtitle": "UK ⇄ Bulgaria Route Specialists",
+    "message_sent": "Message Sent!",
+    "location": "London, United Kingdom",
+    "placeholder_name": "Your name",
+    "placeholder_email": "your@email.com",
+    "placeholder_phone": "+44 000 000 000",
+    "placeholder_subject": "How can we help?",
+    "placeholder_message": "Tell us about your transport requirements..."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about our transport service",
+    "badge": "FAQ",
+    "still_questions": "Still have questions?",
+    "still_desc": "Our team is happy to help. Reach out and we'll get back to you quickly.",
+    "call_directly": "Call Us Directly",
+    "items": [
+      {
+        "q": "How long does transport from UK to Bulgaria take?",
+        "a": "Transit typically takes 3 days depending on the route and collection point. We run regular weekly departures."
+      },
+      {
+        "q": "Is my shipment insured?",
+        "a": "Yes. All shipments are covered by comprehensive transit insurance for your complete peace of mind."
+      },
+      {
+        "q": "Do you collect and deliver anywhere?",
+        "a": "Yes — we collect from anywhere in the UK (England, Wales, and Scotland) and deliver anywhere in Bulgaria, including villages and smaller towns. Just call us with your address."
+      },
+      {
+        "q": "How is pricing calculated?",
+        "a": "Pricing is based on the item type, size, and weight. See our Pricing page for standard rates. Custom quotes are available for larger shipments."
+      },
+      {
+        "q": "Can I send multiple items?",
+        "a": "Yes. We handle single parcels to full household moves. Contact us for bulk pricing."
+      },
+      {
+        "q": "What items cannot be transported?",
+        "a": "We cannot transport hazardous materials, flammable goods, illegal items, or live animals."
+      },
+      {
+        "q": "How do I track my shipment?",
+        "a": "We provide updates at key stages — collection, departure, and delivery. Contact our team anytime for a status update."
+      },
+      {
+        "q": "Do you operate from all UK cities?",
+        "a": "We regularly service London, Birmingham, Manchester, Leeds, and Bristol. Contact us if your city is not listed."
+      }
+    ]
+  },
+  "about": {
+    "title": "About G-MADO Transport",
+    "subtitle": "A trusted name in UK–Bulgaria transportation",
+    "story": "G-MADO Transport was founded by people who understood firsthand the challenge of moving belongings between the UK and Bulgaria. What started as a personal need became a professional mission: to provide Bulgarian and British communities with a reliable, affordable, and genuinely caring transport service.",
+    "mission_title": "Our Mission",
+    "mission": "To make UK–Bulgaria transportation seamless, affordable, and stress-free — delivering not just items, but peace of mind.",
+    "values_title": "Our Values",
+    "values": ["Reliability", "Transparency", "Care", "Professionalism", "Community"],
+    "stats_bookings": "Regular Departures",
+    "stats_bookings_value": "Weekly",
+    "stats_routes": "Every Shipment",
+    "stats_routes_value": "Insured",
+    "stats_years": "Collection & Delivery",
+    "stats_years_value": "Door-to-Door",
+    "stats_items": "Direct Route",
+    "stats_items_value": "UK ⇄ BG",
+    "badge": "Our Story",
+    "about_us_label": "About Us",
+    "story_heading1": "Born from the same journey",
+    "story_heading2": "our customers take",
+    "story2": "Today, G-MADO Transport operates regular weekly routes between the UK and Bulgaria, serving thousands of families, students, and businesses who rely on us to deliver their most important possessions safely and on time.",
+    "values_label": "Values",
+    "values_extended": [
+      { "label": "Reliability", "desc": "We show up. Every time. On schedule, as promised." },
+      { "label": "Transparency", "desc": "Clear pricing, honest timelines, no surprises." },
+      { "label": "Care", "desc": "Every item handled like it belongs to our own family." },
+      { "label": "Professionalism", "desc": "Trained staff, proper equipment, premium processes." },
+      { "label": "Community", "desc": "We exist to serve the Bulgarian community in the UK." },
+      { "label": "Precision", "desc": "Accurate timelines, careful coordination, delivered right." }
+    ]
+  },
+  "testimonials": {
+    "title": "What Our Customers Say",
+    "subtitle": "Real experiences from people who trusted us with their belongings",
+    "items": [
+      {
+        "name": "Elena Petrova",
+        "location": "London → Sofia",
+        "text": "I sent my entire student accommodation back to Sofia and everything arrived in perfect condition. The team was professional, on time, and kept me informed throughout. I wouldn't use anyone else.",
+        "rating": 5
+      },
+      {
+        "name": "Martin Georgiev",
+        "location": "Birmingham → Plovdiv",
+        "text": "Sent a fridge, washing machine, and several bags. The price was fair and the service was exceptional. They wrapped everything carefully and delivered right to my parents' door.",
+        "rating": 5
+      },
+      {
+        "name": "Sarah Thompson",
+        "location": "Manchester → Varna",
+        "text": "Used G-MADO to transport a corner sofa and two armchairs. Absolutely brilliant service. Communication was clear and the furniture arrived without a scratch.",
+        "rating": 5
+      },
+      {
+        "name": "Dimitar Ivanov",
+        "location": "Sofia → Leeds",
+        "text": "Moving back to the UK for work — they handled all my luggage and a bicycle. Everything was fast, professional, and affordable. Highly recommend.",
+        "rating": 5
+      },
+      {
+        "name": "Anelia Kostadinova",
+        "location": "Bristol → Burgas",
+        "text": "Sent several parcels and a king-size mattress. Everything arrived on time and in perfect condition. The team was friendly and made the whole process easy.",
+        "rating": 5
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Premium UK ⇄ Bulgaria Transport. Safe. Reliable. Professional.",
+    "services": "Services",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "copyright": "G-MADO Transport Ltd. All rights reserved.",
+    "ready_desc": "Ready to transport your belongings? Get a free quote in minutes.",
+    "location": "London, United Kingdom",
+    "hours": "Mon–Sat: 8:00 – 20:00",
+    "registered": "Registered in England & Wales"
+  },
+  "common": {
+    "book_now": "Call to Book",
+    "get_quote": "Get a Quote",
+    "learn_more": "Learn More",
+    "contact_us": "Contact Us",
+    "view_pricing": "View Pricing",
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again."
+  },
+  "cta": {
+    "badge": "Ready to Ship?",
+    "heading1": "Ready to transport",
+    "heading2": "your belongings?",
+    "desc": "Get a free quote today. Our team will contact you within 24 hours to discuss your requirements and provide a tailored price.",
+    "call_us": "Call Us Now"
+  },
+  "privacy": {
+    "badge": "Legal",
+    "title": "Privacy Policy",
+    "subtitle": "How we collect, use, and protect your personal information.",
+    "last_updated": "Last updated: January 2025 · G-MADO Transport Ltd",
+    "sections": [
+      {
+        "title": "Information We Collect",
+        "content": "When you use our booking or contact forms, we collect personal information including your full name, email address, phone number, and address details. We also collect information about the items you wish to transport."
+      },
+      {
+        "title": "How We Use Your Information",
+        "content": "We use the information you provide to process your booking request, communicate with you about your shipment, send booking confirmation and status updates, respond to your enquiries, and improve our services."
+      },
+      {
+        "title": "Data Storage & Security",
+        "content": "Your data is stored securely on our servers. We implement appropriate technical and organisational measures to protect your personal data against unauthorised access, loss, or disclosure. We do not store payment card details."
+      },
+      {
+        "title": "Sharing Your Data",
+        "content": "We do not sell, trade, or rent your personal information to third parties. We may share data with our drivers and operational partners solely to the extent necessary to fulfil your shipment. All parties are bound by confidentiality obligations."
+      },
+      {
+        "title": "Your Rights",
+        "content": "Under UK GDPR, you have the right to access the personal data we hold about you, request correction of inaccurate data, request deletion of your data, and object to the processing of your data. To exercise these rights, contact us at info@gmado-transport.com."
+      },
+      {
+        "title": "Cookies",
+        "content": "Our website uses essential cookies only — for language preference and session management. We do not use advertising or tracking cookies. You can disable cookies in your browser settings, though some functionality may be affected."
+      },
+      {
+        "title": "Contact",
+        "content": "For any privacy-related questions, please contact us at: info@gmado-transport.com — G-MADO Transport Ltd, London, United Kingdom."
+      }
+    ]
+  },
+  "terms": {
+    "badge": "Legal",
+    "title": "Terms & Conditions",
+    "subtitle": "Please read these terms carefully before using our services.",
+    "last_updated": "Last updated: January 2025 · G-MADO Transport Ltd · Registered in England & Wales",
+    "sections": [
+      {
+        "title": "1. Services",
+        "content": "G-MADO Transport Ltd provides door-to-door transportation services for personal belongings, furniture, appliances, and goods between the United Kingdom and Bulgaria. Services are subject to availability and must be booked in advance."
+      },
+      {
+        "title": "2. Booking & Confirmation",
+        "content": "A booking is confirmed when we send written confirmation to your email address. Submitting a booking form does not constitute a confirmed booking. Prices quoted at booking may vary upon final assessment of the item(s) to be transported."
+      },
+      {
+        "title": "3. Prohibited Items",
+        "content": "We do not transport hazardous materials, flammable or explosive goods, illegal items, narcotics, live animals, perishable food items, or any goods prohibited by UK or Bulgarian law. Customers are responsible for declaring all items accurately."
+      },
+      {
+        "title": "4. Pricing & Payment",
+        "content": "All prices are quoted in British Pounds (GBP). Prices are based on item type, size, and weight. Additional handling charges may apply for oversized or exceptionally heavy items. Payment terms will be agreed upon booking confirmation."
+      },
+      {
+        "title": "5. Insurance & Liability",
+        "content": "All shipments are covered by our standard transit insurance. Our liability for loss or damage is limited to the replacement value of the item as declared at the time of booking, subject to a maximum per-item limit. We are not liable for damage resulting from inadequate original packaging."
+      },
+      {
+        "title": "6. Collection & Delivery",
+        "content": "We will provide a scheduled collection window. The customer must ensure that a responsible adult is present at the collection address. Delivery is subject to road conditions, customs processes, and other factors outside our control."
+      },
+      {
+        "title": "7. Cancellation",
+        "content": "Cancellations made more than 48 hours before the scheduled collection are accepted without charge. Cancellations within 48 hours may incur an administration fee. No-shows on collection day will be charged in full."
+      },
+      {
+        "title": "8. Customs & Regulations",
+        "content": "Customers are responsible for complying with all UK and Bulgarian customs regulations. G-MADO Transport will not be responsible for delays, fines, or confiscation resulting from incorrect or incomplete customs declarations."
+      },
+      {
+        "title": "9. Governing Law",
+        "content": "These terms are governed by the laws of England and Wales. Any disputes will be subject to the exclusive jurisdiction of the courts of England and Wales."
+      },
+      {
+        "title": "10. Contact",
+        "content": "For all enquiries regarding these terms, contact us at info@gmado-transport.com — G-MADO Transport Ltd, London, United Kingdom."
+      }
+    ]
+  },
+  "pricing_table": {
+    "items": [
+      { "item": "Refrigerator (up to 200cm)", "note": "+ £15 handling" },
+      { "item": "Refrigerator (up to 90cm)", "note": "standard size" },
+      { "item": "American-Style Double Fridge", "note": "large format" },
+      { "item": "Cooker / Oven", "note": "standard size" },
+      { "item": "Washing Machine", "note": "+ £15 handling" },
+      { "item": "Dishwasher", "note": "including handling" },
+      { "item": "Dryer", "note": "including handling" },
+      { "item": "Sofa (up to 2.00m)", "note": "standard" },
+      { "item": "Sofa (up to 2.50m)", "note": "large" },
+      { "item": "Sofa (up to 2.90m)", "note": "slim profile" },
+      { "item": "Corner Sofa / L-Shape", "note": "premium handling" },
+      { "item": "Armchair", "note": "standard" },
+      { "item": "Single Mattress 80/200cm", "note": "vacuum wrapped" },
+      { "item": "Double Mattress 135/200cm", "note": "vacuum wrapped" },
+      { "item": "King Size Mattress 150/200cm", "note": "vacuum wrapped" },
+      { "item": "Super King Mattress 200/200cm", "note": "vacuum wrapped" },
+      { "item": "Bicycle (Adult)", "note": "protected packaging" },
+      { "item": "Kids Bicycle", "note": "protected packaging" },
+      { "item": "Office Chair", "note": "standard" },
+      { "item": "Standard Chair", "note": "per chair" },
+      { "item": "Baby Stroller", "note": "folded" },
+      { "item": "Child Car Seat", "note": "standard" },
+      { "item": "Car Bumper", "note": "wrapped" },
+      { "item": "Car Hood", "note": "wrapped" },
+      { "item": "Car Fender", "note": "standard" },
+      { "item": "Small Parcel / Luggage (up to 10kg)", "note": "flat rate" },
+      { "item": "General Items (up to 400kg)", "note": "per kg" },
+      { "item": "Bulk Items (over 400kg)", "note": "per kg — reduced rate" },
+      { "item": "Motorcycle", "note": "fully protected" }
+    ],
+    "highlights": [
+      { "item": "Refrigerator (up to 200cm)", "note": "+ £15 handling" },
+      { "item": "Corner Sofa / L-Shape", "note": "including handling" },
+      { "item": "King Size Mattress", "note": "150/200cm" },
+      { "item": "Washing Machine", "note": "+ £15 handling" },
+      { "item": "Bicycle", "note": "standard adult" },
+      { "item": "Motorcycle", "note": "fully protected" }
+    ]
+  }
+}

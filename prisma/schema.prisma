@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Booking {
+  id               String        @id @default(cuid())
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  status           BookingStatus @default(PENDING)
+
+  fullName         String
+  phone            String
+  email            String
+  pickupAddress    String
+  destinationAddress String
+  itemCategory     ItemCategory
+  itemDescription  String
+  numberOfItems    Int
+  weight           Float?
+  preferredDate    DateTime
+  additionalNotes  String?
+
+  estimatedPrice   Float?
+  confirmedPrice   Float?
+  adminNotes       String?
+  assignedDriver   String?
+
+  confirmationSent Boolean @default(false)
+
+  @@map("bookings")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+
+  @@map("contact_messages")
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  email     String   @unique
+  password  String
+  name      String
+  role      AdminRole @default(STAFF)
+
+  @@map("admin_users")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum ItemCategory {
+  LUGGAGE
+  FURNITURE
+  MATTRESS
+  APPLIANCE
+  PARCEL
+  BICYCLE
+  CAR_PARTS
+  OTHER
+}
+
+enum AdminRole {
+  ADMIN
+  STAFF
+}
