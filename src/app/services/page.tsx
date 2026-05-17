@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { Luggage, Sofa, Bed, Refrigerator, GraduationCap, Home, Bike, Car, ArrowRight, Check, Phone } from "lucide-react";
+import { Luggage, Sofa, Bed, Refrigerator, GraduationCap, Home, Bike, Car, Monitor, Layers, Laptop, Gauge, ArrowRight, Check, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import { useLanguage } from "@/lib/language-context";
@@ -13,7 +13,7 @@ const serviceDetails = [
   {
     id: "luggage",
     icon: Luggage,
-    image: "https://plus.unsplash.com/premium_photo-1678739395216-d828e97b499a?w=900&q=90&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1573376670774-4427757f7963?w=1200&q=90&auto=format&fit=crop",
     imgPosition: "object-center",
     color: "#FF6500",
     bg: "#FF650008",
@@ -22,7 +22,7 @@ const serviceDetails = [
   {
     id: "furniture",
     icon: Sofa,
-    image: "https://plus.unsplash.com/premium_photo-1683141389818-77fd3485334b?w=900&q=90&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1628744876497-eb30460be9f6?w=1200&q=90&auto=format&fit=crop",
     imgPosition: "object-center",
     color: "#7c9a84",
     bg: "#7c9a8408",
@@ -31,8 +31,8 @@ const serviceDetails = [
   {
     id: "mattresses",
     icon: Bed,
-    image: "https://plus.unsplash.com/premium_photo-1675537843194-46ab6529d46b?w=900&q=90&auto=format&fit=crop",
-    imgPosition: "object-[center_40%]",
+    image: "https://images.unsplash.com/photo-1741559935512-3b018321e35f?w=1200&q=90&auto=format&fit=crop",
+    imgPosition: "object-center",
     color: "#84749a",
     bg: "#84749a08",
     includesKey: "mattresses_includes" as const,
@@ -40,8 +40,8 @@ const serviceDetails = [
   {
     id: "appliances",
     icon: Refrigerator,
-    image: "https://plus.unsplash.com/premium_photo-1683917066643-346d96b85e7f?w=900&q=90&auto=format&fit=crop",
-    imgPosition: "object-[left_center]",
+    image: "https://images.unsplash.com/photo-1597418048367-7dd01e4404ee?w=1200&q=90&auto=format&fit=crop",
+    imgPosition: "object-center",
     color: "#4a8fa8",
     bg: "#4a8fa808",
     includesKey: "appliances_includes" as const,
@@ -49,8 +49,8 @@ const serviceDetails = [
   {
     id: "relocation",
     icon: GraduationCap,
-    image: "https://images.unsplash.com/photo-1714647211902-bb711d643a17?w=900&q=90&auto=format&fit=crop",
-    imgPosition: "object-[center_30%]",
+    image: "https://images.unsplash.com/photo-1714647211902-bb711d643a17?w=1200&q=90&auto=format&fit=crop",
+    imgPosition: "object-center",
     color: "#a87c4a",
     bg: "#a87c4a08",
     includesKey: "relocation_includes" as const,
@@ -58,8 +58,8 @@ const serviceDetails = [
   {
     id: "family",
     icon: Home,
-    image: "https://plus.unsplash.com/premium_photo-1663054218741-a3cada11f993?w=900&q=90&auto=format&fit=crop",
-    imgPosition: "object-[center_55%]",
+    image: "https://images.unsplash.com/photo-1758523670960-eb5512da12e8?w=1200&q=90&auto=format&fit=crop",
+    imgPosition: "object-[center_40%]",
     color: "#8aa84a",
     bg: "#8aa84a08",
     includesKey: "family_includes" as const,
@@ -89,7 +89,7 @@ function ServiceCard({ service, index }: { service: typeof serviceDetails[0]; in
       className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center py-16 border-b border-[#1a1a1a] last:border-0"
     >
       {/* Image - alternates sides */}
-      <div className={`relative h-72 lg:h-96 rounded-3xl overflow-hidden ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
+      <div className={`relative w-full aspect-[4/3] rounded-3xl overflow-hidden ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
         <Image
           src={service.image}
           alt={title}
@@ -97,7 +97,7 @@ function ServiceCard({ service, index }: { service: typeof serviceDetails[0]; in
           className={`object-cover ${service.imgPosition}`}
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/40 to-transparent" />
         <div
           className="absolute bottom-4 left-4 px-4 py-2 rounded-xl flex items-center gap-2"
           style={{ background: `${service.bg}`, border: `1px solid ${service.color}20` }}
@@ -182,10 +182,10 @@ export default function ServicesPage() {
             {([
               { icon: Bike },
               { icon: Car },
-              { icon: Home },
-              { icon: Luggage },
-              { icon: Sofa },
-              { icon: Home },
+              { icon: Monitor },
+              { icon: Layers },
+              { icon: Laptop },
+              { icon: Gauge },
             ] as { icon: React.ElementType }[]).map((item, i) => {
               const alsoItem = t.services.also_items[i];
               return (

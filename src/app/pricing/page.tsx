@@ -6,38 +6,48 @@ import { motion, useInView } from "framer-motion";
 import { Box, ArrowRight, Info, Check, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/sections/CTASection";
+import PostcodeChecker from "@/components/ui/PostcodeChecker";
 import { useLanguage } from "@/lib/language-context";
 
 const pricingMeta: { category: string; price: string; icon?: React.ElementType }[] = [
-  { category: "appliances", price: "£120" },
-  { category: "appliances", price: "£60" },
-  { category: "appliances", price: "£240" },
-  { category: "appliances", price: "£50" },
-  { category: "appliances", price: "£1.50/kg" },
-  { category: "appliances", price: "£60" },
-  { category: "appliances", price: "£60" },
-  { category: "furniture", price: "£220" },
-  { category: "furniture", price: "£260" },
-  { category: "furniture", price: "£220" },
-  { category: "furniture", price: "£490" },
-  { category: "furniture", price: "£80" },
-  { category: "mattresses", price: "£80" },
-  { category: "mattresses", price: "£110" },
-  { category: "mattresses", price: "£170" },
-  { category: "mattresses", price: "£210–£220" },
-  { category: "other", price: "£60" },
-  { category: "other", price: "£20" },
-  { category: "other", price: "£50" },
-  { category: "other", price: "£20" },
-  { category: "other", price: "£50" },
-  { category: "other", price: "£20" },
-  { category: "other", price: "£60" },
-  { category: "other", price: "£60" },
-  { category: "other", price: "£20" },
-  { category: "other", price: "£25" },
-  { category: "other", price: "£2/kg" },
-  { category: "other", price: "£1.80/kg" },
-  { category: "other", price: "£400" },
+  // parcels (3)
+  { category: "parcels", price: "£25.00" },
+  { category: "parcels", price: "£1.60–£2.30/kg" },
+  { category: "parcels", price: "Volumetric" },
+  // mattresses (4)
+  { category: "mattresses", price: "£80.00" },
+  { category: "mattresses", price: "£120.00" },
+  { category: "mattresses", price: "£190.00" },
+  { category: "mattresses", price: "£1.60–£2.30/kg" },
+  // appliances (9)
+  { category: "appliances", price: "Volumetric" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.50/inch" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  { category: "appliances", price: "£1.60–£2.30/kg" },
+  // furniture (5)
+  { category: "furniture", price: "Volumetric" },
+  { category: "furniture", price: "Volumetric" },
+  { category: "furniture", price: "Volumetric" },
+  { category: "furniture", price: "Volumetric" },
+  { category: "furniture", price: "£1.60–£2.30/kg" },
+  // car_parts (6)
+  { category: "car_parts", price: "£70.00" },
+  { category: "car_parts", price: "£100.00" },
+  { category: "car_parts", price: "£80.00" },
+  { category: "car_parts", price: "£110.00" },
+  { category: "car_parts", price: "£1.60–£2.30/kg" },
+  { category: "car_parts", price: "£1.60–£2.30/kg" },
+  // bikes (5)
+  { category: "bikes", price: "£60.00" },
+  { category: "bikes", price: "£40.00" },
+  { category: "bikes", price: "£30.00" },
+  { category: "bikes", price: "Custom Quote" },
+  { category: "bikes", price: "Custom Quote" },
 ];
 
 const categoryIcons: Record<string, React.ElementType> = {
@@ -80,10 +90,12 @@ export default function PricingPage() {
 
   const categories = [
     { id: "all", label: t.pricing.all },
+    { id: "parcels", label: t.pricing.parcels },
+    { id: "mattresses", label: t.pricing.mattresses },
     { id: "appliances", label: t.pricing.appliances },
     { id: "furniture", label: t.pricing.furniture },
-    { id: "mattresses", label: t.pricing.mattresses },
-    { id: "other", label: t.pricing.other },
+    { id: "car_parts", label: t.pricing.car_parts },
+    { id: "bikes", label: t.pricing.bikes },
   ];
 
   const allItems = pricingMeta.map((meta, i) => ({
@@ -118,6 +130,29 @@ export default function PricingPage() {
               <Link href="/contact" className="text-[#FF6500] underline underline-offset-2">
                 {t.pricing.notice_link}
               </Link>
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08 }}
+            className="p-5 bg-gradient-to-br from-[#FF650008] to-[#FF650003] border border-[#FF6500]/20 rounded-2xl mb-6"
+          >
+            <p className="text-[#FF6500] text-xs font-semibold tracking-[0.15em] uppercase mb-3">{t.pricing.postcode_title}</p>
+            <PostcodeChecker />
+          </motion.div>
+
+          {/* Volumetric formula note */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="flex items-start gap-3 p-4 bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl mb-6"
+          >
+            <Info size={16} className="text-white/30 flex-shrink-0 mt-0.5" />
+            <p className="text-white/40 text-sm leading-relaxed">
+              {t.pricing.volumetric_note}
             </p>
           </motion.div>
 

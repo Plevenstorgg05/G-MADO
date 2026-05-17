@@ -6,7 +6,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight, Check, Box, Phone } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 
-const highlightPrices = ["£120", "£490", "£170", "£1.50/kg", "£60", "£400"];
+const highlightPrices = ["£25.00", "£190.00", "£1.50/inch", "£60.00", "£70.00", "Volumetric"];
 
 export default function PricingPreview() {
   const { t } = useLanguage();

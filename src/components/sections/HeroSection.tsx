@@ -4,8 +4,9 @@ import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Shield, Truck, Clock, Star, Phone } from "lucide-react";
+import { Shield, Truck, Clock, Star, Phone } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import PostcodeChecker from "@/components/ui/PostcodeChecker";
 
 export default function HeroSection() {
   const { t } = useLanguage();
@@ -132,12 +133,22 @@ export default function HeroSection() {
             </Link>
           </motion.div>
 
+          {/* Postcode checker */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38 }}
+            className="mb-10 -mt-6 max-w-xl bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-4"
+          >
+            <PostcodeChecker />
+          </motion.div>
+
           {/* Phone CTA */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.38 }}
-            className="flex items-center gap-2 mb-10 -mt-8"
+            transition={{ duration: 0.6, delay: 0.46 }}
+            className="flex items-center gap-2 mb-10 -mt-4"
           >
             <Phone size={14} className="text-[#FF6500]" />
             <span className="text-white/80 text-sm">Or call us directly:</span>
