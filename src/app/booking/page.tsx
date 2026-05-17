@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, AlertCircle, Loader2, Calendar, Package, MapPin, User, Mail, Phone, FileText } from "lucide-react";
+import { Check, AlertCircle, Loader2, Calendar, Package, MapPin, User, Mail, Phone, FileText, Ruler } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { bookingSchema, type BookingFormData } from "@/lib/validations/booking";
 import { useLanguage } from "@/lib/language-context";
@@ -37,10 +38,13 @@ function FormField({
 }
 
 export default function BookingPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState("");
   const [bookingRef, setBookingRef] = useState("");
+  const dimensionTip = language === "bg"
+    ? "За мебели, уреди и големи пратки добавете размери в описанието: ширина x височина x дълбочина в см. Така смятаме кг + обем по-точно."
+    : "For furniture, appliances, and large parcels, add dimensions in the description: width x height x depth in cm. That lets us calculate kg + volume more accurately.";
 
   const {
     register,
@@ -116,9 +120,9 @@ export default function BookingPage() {
                   >
                     {t.booking.new_booking}
                   </button>
-                  <a href="/" className="btn-gold px-6 py-3 rounded-xl text-sm font-semibold">
+                  <Link href="/" className="btn-gold px-6 py-3 rounded-xl text-sm font-semibold">
                     {t.booking.back_home}
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             ) : (
@@ -227,6 +231,11 @@ export default function BookingPage() {
                           placeholder={t.booking.itemDescription}
                         />
                       </FormField>
+                    </div>
+
+                    <div className="sm:col-span-2 flex items-start gap-3 rounded-xl border border-[#FF6500]/15 bg-[#FF6500]/5 px-4 py-3">
+                      <Ruler size={15} className="text-[#FF6500] mt-0.5 flex-shrink-0" />
+                      <p className="text-white/45 text-xs leading-relaxed">{dimensionTip}</p>
                     </div>
 
                     <FormField label={`${t.booking.weight} (${t.booking.optional})`} error={errors.weight?.message}>

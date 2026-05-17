@@ -1,5 +1,7 @@
 import path from "node:path";
 
-export default {
+const prismaConfig = {
   schema: path.join("prisma", "schema.prisma"),
 };
+
+export default prismaConfig;

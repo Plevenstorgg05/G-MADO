@@ -31,6 +31,90 @@ body {
   overflow-x: hidden;
 }
 
+/* Custom cursor */
+.custom-cursor {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled * {
+    cursor: none;
+  }
+
+  body.custom-cursor-enabled .custom-cursor {
+    display: block;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .custom-cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 999px;
+    background: #FF6500;
+    box-shadow: 0 0 16px #FF650080;
+    transition: opacity 0.16s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease;
+  }
+
+  .custom-cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid #FF650080;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at center, #FF650010 0 38%, transparent 39%),
+      conic-gradient(from 90deg, transparent 0 26%, #FF650080 26% 31%, transparent 31% 76%, #FF650080 76% 81%, transparent 81%);
+    box-shadow: 0 0 26px #FF65001f;
+    transition: opacity 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .custom-cursor-ring span {
+    position: absolute;
+    inset: 7px;
+    border-radius: inherit;
+    border: 1px solid #ffffff14;
+  }
+
+  body.custom-cursor-visible .custom-cursor-dot,
+  body.custom-cursor-visible .custom-cursor-ring {
+    opacity: 1;
+  }
+
+  body.custom-cursor-interactive {
+    --cursor-scale: 1.55;
+  }
+
+  body.custom-cursor-interactive .custom-cursor-ring {
+    border-color: #FF6500;
+    background:
+      radial-gradient(circle at center, #FF650018 0 42%, transparent 43%),
+      conic-gradient(from 90deg, transparent 0 18%, #FF6500 18% 27%, transparent 27% 68%, #FF6500 68% 77%, transparent 77%);
+  }
+
+  body.custom-cursor-interactive .custom-cursor-dot {
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    background: #ffffff;
+  }
+
+  body.custom-cursor-pressed {
+    --cursor-scale: 0.8;
+  }
+}
+
 /* Premium scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

@@ -9,8 +9,12 @@ export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("gmado-cookie-consent");
-    if (!consent) setVisible(true);
+    const timer = window.setTimeout(() => {
+      const consent = localStorage.getItem("gmado-cookie-consent");
+      if (!consent) setVisible(true);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const accept = () => {

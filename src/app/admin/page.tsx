@@ -225,7 +225,11 @@ export default function AdminPage() {
   }, [page, search, statusFilter]);
 
   useEffect(() => {
-    fetchBookings();
+    const timer = window.setTimeout(() => {
+      void fetchBookings();
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, [fetchBookings]);
 
   const stats = {

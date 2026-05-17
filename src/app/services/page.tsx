@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { Luggage, Sofa, Bed, Refrigerator, GraduationCap, Home, Bike, Car, Monitor, Layers, Laptop, Gauge, ArrowRight, Check, Phone } from "lucide-react";
+import { Luggage, Sofa, Bed, Refrigerator, GraduationCap, Home, Bike, Car, Monitor, Layers, Laptop, Gauge, Check, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import { useLanguage } from "@/lib/language-context";

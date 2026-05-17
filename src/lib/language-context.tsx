@@ -25,10 +25,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem("gmado-lang") as Language | null;
-    if (saved && (saved === "en" || saved === "bg")) {
-      setLanguageState(saved);
-    }
+    const timer = window.setTimeout(() => {
+      const saved = localStorage.getItem("gmado-lang") as Language | null;
+      if (saved && (saved === "en" || saved === "bg")) {
+        setLanguageState(saved);
+        document.documentElement.lang = saved;
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const setLanguage = useCallback((lang: Language) => {

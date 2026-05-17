@@ -27,10 +27,6 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
@@ -175,6 +171,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
+                    onClick={() => setMenuOpen(false)}
                     className={cn(
                       "block px-4 py-4 text-lg font-medium border-b border-white/5 transition-colors",
                       pathname === link.href ? "text-[#FF6500]" : "text-white/80 hover:text-white"

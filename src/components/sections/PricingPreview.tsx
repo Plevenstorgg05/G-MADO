@@ -3,10 +3,10 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Check, Box, Phone } from "lucide-react";
+import { ArrowRight, Calculator, Check, Box, Phone } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 
-const highlightPrices = ["£25.00", "£190.00", "£1.50/inch", "£60.00", "£70.00", "Volumetric"];
+const highlightPrices = ["£25.00", "£190.00", "£1.50/inch", "£60.00", "£70.00", "Kg / volume"];
 
 export default function PricingPreview() {
   const { t } = useLanguage();
@@ -65,9 +65,18 @@ export default function PricingPreview() {
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.6 }}
-              className="text-center pt-2"
+              className="mt-4 rounded-2xl border border-[#FF6500]/15 bg-[#FF6500]/5 p-4"
             >
-              <p className="text-white/30 text-xs">
+              <div className="flex items-start gap-3">
+                <Calculator size={16} className="text-[#FF6500] mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-white/60 text-sm font-medium mb-1">Kg / volume calculator</p>
+                  <p className="text-white/35 text-xs leading-relaxed">
+                    {t.pricing.volumetric_note}
+                  </p>
+                </div>
+              </div>
+              <p className="text-white/30 text-xs text-center pt-4">
                 {t.pricing.preview_custom_note}
               </p>
             </motion.div>

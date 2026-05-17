@@ -7,20 +7,21 @@ import { Box, ArrowRight, Info, Check, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CTASection from "@/components/sections/CTASection";
 import PostcodeChecker from "@/components/ui/PostcodeChecker";
+import VolumetricCalculator from "@/components/ui/VolumetricCalculator";
 import { useLanguage } from "@/lib/language-context";
 
 const pricingMeta: { category: string; price: string; icon?: React.ElementType }[] = [
   // parcels (3)
   { category: "parcels", price: "£25.00" },
   { category: "parcels", price: "£1.60–£2.30/kg" },
-  { category: "parcels", price: "Volumetric" },
+  { category: "parcels", price: "Kg / volume" },
   // mattresses (4)
   { category: "mattresses", price: "£80.00" },
   { category: "mattresses", price: "£120.00" },
   { category: "mattresses", price: "£190.00" },
   { category: "mattresses", price: "£1.60–£2.30/kg" },
   // appliances (9)
-  { category: "appliances", price: "Volumetric" },
+  { category: "appliances", price: "Kg / volume" },
   { category: "appliances", price: "£1.60–£2.30/kg" },
   { category: "appliances", price: "£1.60–£2.30/kg" },
   { category: "appliances", price: "£1.60–£2.30/kg" },
@@ -30,10 +31,10 @@ const pricingMeta: { category: string; price: string; icon?: React.ElementType }
   { category: "appliances", price: "£1.60–£2.30/kg" },
   { category: "appliances", price: "£1.60–£2.30/kg" },
   // furniture (5)
-  { category: "furniture", price: "Volumetric" },
-  { category: "furniture", price: "Volumetric" },
-  { category: "furniture", price: "Volumetric" },
-  { category: "furniture", price: "Volumetric" },
+  { category: "furniture", price: "Kg / volume" },
+  { category: "furniture", price: "Kg / volume" },
+  { category: "furniture", price: "Kg / volume" },
+  { category: "furniture", price: "Kg / volume" },
   { category: "furniture", price: "£1.60–£2.30/kg" },
   // car_parts (6)
   { category: "car_parts", price: "£70.00" },
@@ -142,6 +143,8 @@ export default function PricingPage() {
             <p className="text-[#FF6500] text-xs font-semibold tracking-[0.15em] uppercase mb-3">{t.pricing.postcode_title}</p>
             <PostcodeChecker />
           </motion.div>
+
+          <VolumetricCalculator />
 
           {/* Volumetric formula note */}
           <motion.div

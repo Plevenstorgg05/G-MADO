@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import MobileCallBar from "@/components/ui/MobileCallBar";
 import CookieBanner from "@/components/ui/CookieBanner";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -72,6 +73,7 @@ export default function RootLayout({
           <WhatsAppButton />
           <MobileCallBar />
           <CookieBanner />
+          <CustomCursor />
         </LanguageProvider>
       </body>
     </html>
