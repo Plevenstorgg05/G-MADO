@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/language-context";
@@ -75,6 +76,7 @@ export default function RootLayout({
           <CookieBanner />
           <CustomCursor />
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
