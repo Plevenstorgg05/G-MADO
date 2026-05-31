@@ -4,9 +4,8 @@ import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Shield, Truck, Clock, Star, Phone } from "lucide-react";
+import { Shield, Truck, Clock, Star, Phone, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import PostcodeChecker from "@/components/ui/PostcodeChecker";
 
 export default function HeroSection() {
   const { t } = useLanguage();
@@ -17,8 +16,8 @@ export default function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
   const trustBadges = [
     { icon: Shield, label: t.hero.trust_insured },
@@ -32,7 +31,7 @@ export default function HeroSection() {
       ref={containerRef}
       className="relative min-h-screen flex items-center overflow-hidden bg-[#060606]"
     >
-      {/* ── Full G-MADO banner as background ── */}
+      {/* ── Parallax background ── */}
       <motion.div style={{ y }} className="absolute inset-0 will-change-transform">
         <Image
           src="/gmado-banner.png"
@@ -42,49 +41,48 @@ export default function HeroSection() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        {/* Left — keeps hero text readable */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060606] via-[#060606]/75 to-transparent" />
-        {/* Right — subtle fade */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#060606]/20 via-transparent to-transparent" />
-        {/* Bottom — gentle fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-[20%] bg-gradient-to-t from-[#060606] to-transparent" />
-        {/* Top — gentle fade */}
-        <div className="absolute top-0 left-0 right-0 h-[15%] bg-gradient-to-b from-[#060606]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060606] via-[#060606]/80 to-[#060606]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060606] via-transparent to-[#060606]/50" />
       </motion.div>
 
-      {/* Subtle orange glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_70%_60%,_#FF650010_0%,_transparent_70%)]" />
+      {/* Subtle radial glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_72%_55%,_#FF650008_0%,_transparent_65%)] pointer-events-none" />
 
-      {/* ── Animated particles ── */}
+      {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(6)].map((_, i) => (
+        {[...Array(5)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 rounded-full bg-[#FF6500]"
-            style={{ left: `${10 + i * 14}%`, top: `${25 + i * 8}%` }}
-            animate={{ y: [-20, 20, -20], opacity: [0.15, 0.5, 0.15] }}
-            transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.4 }}
+            className="absolute w-1 h-1 rounded-full bg-[#FF6500]/60"
+            style={{ left: `${8 + i * 16}%`, top: `${30 + i * 7}%` }}
+            animate={{ y: [-16, 16, -16], opacity: [0.1, 0.45, 0.1] }}
+            transition={{ duration: 3.5 + i * 0.4, repeat: Infinity, delay: i * 0.35 }}
           />
         ))}
       </div>
 
-      {/* ── Content ── */}
+      {/* ── Main content ── */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 sm:pb-16 w-full"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 w-full"
       >
         <div className="max-w-2xl">
-          {/* Badge */}
+
+          {/* Route badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF6500]/10 border border-[#FF6500]/20 mb-8"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FF6500]/10 border border-[#FF6500]/20 mb-7"
           >
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF6500] animate-pulse" />
-            <span className="text-[#FF6500] text-xs font-medium tracking-wide">
-              {t.hero.badge}
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm leading-none">🇬🇧</span>
+              <div className="w-4 h-px bg-[#FF6500]/60" />
+              <span className="text-[#FF6500] text-xs font-semibold">⇄</span>
+              <div className="w-4 h-px bg-[#FF6500]/60" />
+              <span className="text-sm leading-none">🇧🇬</span>
+            </div>
+            <span className="text-[#FF6500] text-xs font-semibold tracking-wide">{t.hero.badge}</span>
           </motion.div>
 
           {/* Headline */}
@@ -92,7 +90,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-black leading-[1.03] tracking-tight text-white mb-6"
           >
             {t.hero.headline.split("\n").map((line, i) => (
               <span key={i} className="block">
@@ -105,8 +103,8 @@ export default function HeroSection() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-white/90 text-base sm:text-lg leading-relaxed mb-10 max-w-xl"
+            transition={{ duration: 0.7, delay: 0.18 }}
+            className="text-white/70 text-base sm:text-lg leading-relaxed mb-10 max-w-lg"
           >
             {t.hero.subheadline}
           </motion.p>
@@ -115,8 +113,8 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 mb-14"
+            transition={{ duration: 0.6, delay: 0.26 }}
+            className="flex flex-col sm:flex-row gap-3 mb-12"
           >
             <a
               href="tel:+447486501327"
@@ -130,124 +128,104 @@ export default function HeroSection() {
               className="btn-outline-gold inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base"
             >
               {t.hero.cta_quote}
+              <ArrowRight size={16} />
             </Link>
-          </motion.div>
-
-          {/* Postcode checker */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.38 }}
-            className="mb-10 -mt-6 max-w-xl bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-4"
-          >
-            <PostcodeChecker />
-          </motion.div>
-
-          {/* Phone CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.46 }}
-            className="flex items-center gap-2 mb-10 -mt-4"
-          >
-            <Phone size={14} className="text-[#FF6500]" />
-            <span className="text-white/80 text-sm">Or call us directly:</span>
-            <a href="tel:+447486501327" className="text-[#FF6500] text-sm font-semibold hover:text-[#FF8000] transition-colors">
-              +44 7486 501327
-            </a>
           </motion.div>
 
           {/* Trust badges */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-wrap gap-2 sm:gap-4"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.36 }}
+            className="flex flex-wrap gap-2"
           >
             {trustBadges.map((badge, i) => (
               <motion.div
                 key={badge.label}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 + i * 0.08 }}
-                className="flex items-center gap-2 px-3.5 py-2 bg-black/50 backdrop-blur-sm rounded-xl border border-white/25"
+                transition={{ delay: 0.4 + i * 0.07 }}
+                className="flex items-center gap-2 px-3.5 py-2.5 bg-black/55 backdrop-blur-md rounded-xl border border-white/10 hover:border-[#FF6500]/35 transition-colors duration-200"
               >
-                <badge.icon size={14} className="text-[#FF6500]" />
-                <span className="text-white text-xs font-medium">{badge.label}</span>
+                <badge.icon size={13} className="text-[#FF6500]" />
+                <span className="text-white/90 text-xs font-medium">{badge.label}</span>
               </motion.div>
             ))}
           </motion.div>
 
-          {/* No humans / animals notice */}
+          {/* Phone + no transport notice */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.75 }}
-            className="mt-5 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-red-600/30 border border-red-400/60 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7 }}
+            className="mt-7 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6"
           >
-            <span className="text-base leading-none">🚫🧑🐾</span>
-            <span className="text-red-100 text-xs font-semibold">{t.hero.no_transport_notice}</span>
+            <a
+              href="tel:+447486501327"
+              className="flex items-center gap-2 text-[#FF6500] text-sm font-semibold hover:text-[#FF8000] transition-colors"
+            >
+              <Phone size={14} />
+              +44 7486 501327
+            </a>
+            <span className="hidden sm:block text-white/15 text-sm">|</span>
+            <p className="text-white/35 text-xs">{t.hero.no_transport_notice}</p>
           </motion.div>
         </div>
 
-        {/* ── Route card — right side ── */}
+        {/* ── Route card — right ── */}
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="hidden xl:block absolute right-8 top-1/2 -translate-y-1/2"
+          transition={{ duration: 0.9, delay: 0.5 }}
+          className="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2"
         >
-          <div className="bg-[#080808]/80 backdrop-blur-xl border border-[#1e1e1e] rounded-3xl p-6 w-56">
-            <p className="text-white/30 text-[10px] tracking-[0.2em] uppercase mb-5">Route</p>
+          <div className="bg-[#080808]/85 backdrop-blur-2xl border border-[#242424] rounded-3xl p-7 w-60 shadow-2xl">
+            <p className="text-white/25 text-[10px] tracking-[0.22em] uppercase mb-6">Active Route</p>
 
             {/* UK */}
-            <div className="flex items-center gap-3 mb-1">
-              <div className="w-8 h-8 rounded-xl bg-[#1a1a2e] border border-[#2a2a4e] flex items-center justify-center flex-shrink-0">
-                <span className="text-xs font-bold text-[#FF6500]">UK</span>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-9 h-9 rounded-xl bg-[#1a1a2e] border border-[#2a2a4e] flex items-center justify-center flex-shrink-0">
+                <span className="text-xs font-black text-[#FF6500]">UK</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-lg leading-none">🇬🇧</span>
-                <p className="text-white text-sm font-semibold leading-none">United Kingdom</p>
+              <div>
+                <p className="text-white font-semibold text-sm leading-none">United Kingdom</p>
+                <p className="text-white/35 text-[11px] mt-0.5">Collection</p>
               </div>
             </div>
 
-            {/* Animated line */}
-            <div className="ml-4 my-2 flex flex-col items-center gap-1">
-              {[...Array(4)].map((_, i) => (
+            {/* Animated connector */}
+            <div className="ml-[18px] my-4 flex flex-col gap-1.5">
+              {[...Array(5)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-0.5 h-2 rounded-full bg-[#FF6500]"
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 1.5, delay: i * 0.2, repeat: Infinity }}
+                  className="w-px h-2 rounded-full bg-[#FF6500]"
+                  animate={{ opacity: [0.2, 1, 0.2] }}
+                  transition={{ duration: 1.4, delay: i * 0.18, repeat: Infinity }}
                 />
               ))}
             </div>
 
             {/* Transit badge */}
-            <div className="mx-auto w-fit px-3 py-1 bg-[#FF6500]/10 border border-[#FF6500]/20 rounded-full mb-2">
-              <p className="text-[#FF6500] text-[10px] font-medium text-center">3 days transit</p>
+            <div className="ml-1 mb-4 w-fit px-3.5 py-1.5 bg-[#FF6500]/10 border border-[#FF6500]/20 rounded-full">
+              <p className="text-[#FF6500] text-[10px] font-semibold tracking-wide">3 days transit</p>
             </div>
 
-            {/* Animated line */}
-            <div className="ml-4 my-2 flex flex-col items-center gap-1">
-              {[...Array(4)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-0.5 h-2 rounded-full bg-[#FF6500]"
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 1.5, delay: 0.8 + i * 0.2, repeat: Infinity }}
-                />
-              ))}
-            </div>
-
-            {/* Bulgaria */}
+            {/* BG */}
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-[#1a2e1a] border border-[#2a4e2a] flex items-center justify-center flex-shrink-0">
-                <span className="text-xs font-bold text-[#4ec94e]">BG</span>
+              <div className="w-9 h-9 rounded-xl bg-[#1a2e1a] border border-[#2a4e2a] flex items-center justify-center flex-shrink-0">
+                <span className="text-xs font-black text-[#4ec94e]">BG</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-lg leading-none">🇧🇬</span>
-                <p className="text-white text-sm font-semibold leading-none">Bulgaria</p>
+              <div>
+                <p className="text-white font-semibold text-sm leading-none">Bulgaria</p>
+                <p className="text-white/35 text-[11px] mt-0.5">Delivery</p>
+              </div>
+            </div>
+
+            {/* Bottom line */}
+            <div className="mt-6 pt-5 border-t border-[#1e1e1e]">
+              <div className="flex justify-between items-center">
+                <span className="text-white/30 text-[10px]">Next departure</span>
+                <span className="text-[#FF6500] text-[11px] font-semibold">Weekly</span>
               </div>
             </div>
           </div>
@@ -261,11 +239,11 @@ export default function HeroSection() {
         transition={{ delay: 1.2 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="text-white/30 text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+        <span className="text-white/25 text-[10px] tracking-[0.22em] uppercase">Scroll</span>
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-px h-8 bg-gradient-to-b from-[#FF650050] to-transparent"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity }}
+          className="w-px h-9 bg-gradient-to-b from-[#FF650055] to-transparent"
         />
       </motion.div>
     </section>

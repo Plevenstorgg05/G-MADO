@@ -56,25 +56,25 @@ export default function Footer() {
                 <span className="block text-white/40 text-[10px] tracking-[0.22em] uppercase leading-none mt-1 font-medium">Transport</span>
               </div>
             </Link>
-            <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-6">
+            <p className="text-white/55 text-sm leading-relaxed max-w-xs mb-6">
               {t.footer.tagline}
             </p>
 
             {/* Contact info */}
             <div className="space-y-3">
-              <a href="tel:+447486501327" className="flex items-center gap-2.5 text-white/50 hover:text-[#FF6500] text-sm transition-colors group">
+              <a href="tel:+447486501327" className="flex items-center gap-2.5 text-white/60 hover:text-[#FF6500] text-sm transition-colors group">
                 <Phone size={14} className="text-[#FF6500] flex-shrink-0" />
                 <span>+44 7486 501327</span>
               </a>
-              <a href="mailto:info@gmado-transport.com" className="flex items-center gap-2.5 text-white/50 hover:text-[#FF6500] text-sm transition-colors">
+              <a href="mailto:info@gmado-transport.com" className="flex items-center gap-2.5 text-white/60 hover:text-[#FF6500] text-sm transition-colors">
                 <Mail size={14} className="text-[#FF6500] flex-shrink-0" />
                 <span>info@gmado-transport.com</span>
               </a>
-              <div className="flex items-center gap-2.5 text-white/50 text-sm">
+              <div className="flex items-center gap-2.5 text-white/55 text-sm">
                 <MapPin size={14} className="text-[#FF6500] flex-shrink-0" />
                 <span>{t.footer.location}</span>
               </div>
-              <div className="flex items-center gap-2.5 text-white/50 text-sm">
+              <div className="flex items-center gap-2.5 text-white/55 text-sm">
                 <Clock size={14} className="text-[#FF6500] flex-shrink-0" />
                 <span>{t.footer.hours}</span>
               </div>
@@ -82,7 +82,7 @@ export default function Footer() {
                 href="https://www.facebook.com/share/1EMCZoifF4/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-white/50 hover:text-[#FF6500] text-sm transition-colors"
+                className="flex items-center gap-2.5 text-white/60 hover:text-[#FF6500] text-sm transition-colors"
               >
                 <FacebookIcon />
                 <span>Facebook</span>
@@ -96,7 +96,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {services.map((s) => (
                 <li key={s.href}>
-                  <Link href={s.href} className="text-white/40 hover:text-[#FF6500] text-sm transition-colors flex items-center gap-1 group">
+                  <Link href={s.href} className="text-white/55 hover:text-[#FF6500] text-sm transition-colors flex items-center gap-1 group">
                     <span>{s.label}</span>
                     <ArrowUpRight size={11} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
@@ -111,7 +111,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {company.map((c) => (
                 <li key={c.href}>
-                  <Link href={c.href} className="text-white/40 hover:text-[#FF6500] text-sm transition-colors">
+                  <Link href={c.href} className="text-white/55 hover:text-[#FF6500] text-sm transition-colors">
                     {c.label}
                   </Link>
                 </li>
@@ -125,7 +125,7 @@ export default function Footer() {
             <ul className="space-y-2.5 mb-8">
               {legal.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-white/40 hover:text-[#FF6500] text-sm transition-colors">
+                  <Link href={l.href} className="text-white/55 hover:text-[#FF6500] text-sm transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -134,7 +134,7 @@ export default function Footer() {
 
             {/* CTA block */}
             <div className="bg-[#111] border border-[#1e1e1e] rounded-2xl p-5">
-              <p className="text-white/70 text-xs leading-relaxed mb-4">
+              <p className="text-white/65 text-xs leading-relaxed mb-4">
                 {t.footer.ready_desc}
               </p>
               <a
@@ -150,13 +150,13 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 pt-6 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/25 text-xs">
+          <p className="text-white/35 text-xs">
             © {new Date().getFullYear()} {t.footer.copyright}
           </p>
           <div className="flex items-center gap-1">
-            <span className="text-white/20 text-xs">UK ⇄ Bulgaria</span>
+            <span className="text-white/30 text-xs">UK ⇄ Bulgaria</span>
             <span className="mx-2 text-[#FF6500] text-xs">·</span>
-            <span className="text-white/20 text-xs">{t.footer.registered}</span>
+            <span className="text-white/30 text-xs">{t.footer.registered}</span>
           </div>
         </div>
       </div>

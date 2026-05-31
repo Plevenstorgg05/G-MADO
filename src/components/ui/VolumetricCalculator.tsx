@@ -61,8 +61,8 @@ const copy: Record<"en" | "bg", Copy> = {
     guidePrice: "Guide estimate",
     basisWeight: "Based on actual kg",
     basisVolume: "Based on volume",
-    formula: "Formula: width x height x depth in cm, divided by 6000.",
-    note: "This is a guide only. Final quotes can change for packing, access, fragile items, or unusually shaped goods.",
+    formula: "Formula: width × height × depth in cm ÷ 6000.",
+    note: "Guide only. Final quotes may vary for packing, access, fragile items, or unusually shaped goods.",
     cta: "Send details for a quote",
     presets: [
       { label: "Large parcel", weight: 8, width: 60, height: 45, depth: 45, items: 1 },
@@ -91,8 +91,8 @@ const copy: Record<"en" | "bg", Copy> = {
     guidePrice: "Ориентировъчна цена",
     basisWeight: "На база реални кг",
     basisVolume: "На база обем",
-    formula: "Формула: ширина x височина x дълбочина в см, делено на 6000.",
-    note: "Това е ориентир. Крайната оферта може да се промени според опаковка, достъп, чупливост или нестандартна форма.",
+    formula: "Формула: ширина × височина × дълбочина в см ÷ 6000.",
+    note: "Само ориентир. Крайната оферта може да се промени за опаковка, достъп, чупливост или нестандартна форма.",
     cta: "Изпратете данни за оферта",
     presets: [
       { label: "Голяма пратка", weight: 8, width: 60, height: 45, depth: 45, items: 1 },
@@ -137,20 +137,11 @@ function NumberField({
           onChange={(event) => onChange(Number(event.target.value) || 0)}
           className="input-premium w-full px-4 py-3 pr-12 text-sm"
         />
-        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/25 text-xs">
+        <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/25 text-xs pointer-events-none select-none">
           {suffix}
         </span>
       </div>
     </label>
-  );
-}
-
-function ResultMetric({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border-b border-white/10 pb-3 last:border-0 last:pb-0">
-      <p className="text-white/35 text-xs mb-1">{label}</p>
-      <p className="text-white font-semibold text-base">{value}</p>
-    </div>
   );
 }
 
@@ -167,11 +158,12 @@ export default function VolumetricCalculator() {
   const result = useMemo(() => {
     const safeItems = Math.max(items, 1);
     const actualWeight = Math.max(weight, 0) * safeItems;
-    const volumeCubicMeters = (Math.max(width, 0) * Math.max(height, 0) * Math.max(depth, 0) * safeItems) / 1000000;
-    const volumetricWeight = (Math.max(width, 0) * Math.max(height, 0) * Math.max(depth, 0) * safeItems) / 6000;
+    const volumeCubicMeters =
+      (Math.max(width, 0) * Math.max(height, 0) * Math.max(depth, 0) * safeItems) / 1_000_000;
+    const volumetricWeight =
+      (Math.max(width, 0) * Math.max(height, 0) * Math.max(depth, 0) * safeItems) / 6000;
     const chargeableWeight = Math.max(actualWeight, volumetricWeight);
     const guidePrice = chargeableWeight * rate;
-
     return {
       actualWeight,
       volumeCubicMeters,
@@ -201,60 +193,79 @@ export default function VolumetricCalculator() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.12 }}
-      className="relative overflow-hidden border border-[#FF6500]/20 bg-[#0b0b0b] rounded-2xl mb-8"
+      className="max-w-5xl mx-auto mb-8"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF6500]/70 to-transparent" />
-      <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="p-5 sm:p-7">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
-            <div>
+      <div className="relative overflow-hidden border border-[#FF6500]/20 bg-[#0b0b0b] rounded-3xl">
+        {/* Top gold accent line */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF6500]/70 to-transparent" />
+
+        {/* ── Form section ── */}
+        <div className="p-6 sm:p-8">
+          {/* Header + quick fill */}
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 mb-8">
+            <div className="min-w-0">
               <p className="inline-flex items-center gap-2 text-[#FF6500] text-xs font-semibold tracking-[0.18em] uppercase mb-3">
                 <Calculator size={13} />
                 {c.badge}
               </p>
-              <h2 className="text-white text-2xl font-bold mb-2">{c.title}</h2>
-              <p className="text-white/50 text-sm leading-relaxed max-w-2xl">{c.description}</p>
+              <h2 className="text-white text-2xl sm:text-3xl font-bold mb-2">{c.title}</h2>
+              <p className="text-white/50 text-sm leading-relaxed max-w-md">{c.description}</p>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-5">
-            <NumberField label={c.actualWeight} value={weight} suffix="kg" step={0.1} icon={Scale} onChange={setWeight} />
-            <NumberField label={c.width} value={width} suffix="cm" icon={Ruler} onChange={setWidth} />
-            <NumberField label={c.height} value={height} suffix="cm" icon={Ruler} onChange={setHeight} />
-            <NumberField label={c.depth} value={depth} suffix="cm" icon={Ruler} onChange={setDepth} />
-            <NumberField label={c.items} value={items} suffix="x" min={1} icon={PackageCheck} onChange={(value) => setItems(Math.max(1, Math.round(value)))} />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4 items-end">
-            <div>
-              <p className="text-white/35 text-xs mb-2">{c.quickFill}</p>
-              <div className="flex flex-wrap gap-2">
+            {/* Quick fill presets */}
+            <div className="flex-shrink-0">
+              <p className="text-white/35 text-xs font-medium mb-2.5">{c.quickFill}</p>
+              <div className="grid grid-cols-2 gap-2 sm:w-52">
                 {c.presets.map((preset) => (
                   <button
                     key={preset.label}
                     type="button"
                     onClick={() => applyPreset(preset)}
-                    className="px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-white/55 hover:text-white hover:border-[#FF6500]/40 transition-colors text-xs"
+                    className="px-3.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-white/55 hover:text-white hover:border-[#FF6500]/40 hover:bg-[#FF6500]/5 transition-all duration-200 text-xs font-medium text-left cursor-pointer"
                   >
                     {preset.label}
                   </button>
                 ))}
               </div>
             </div>
+          </div>
 
-            <label className="block min-w-44">
+          {/* Input grid — 2 rows of 3 */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <NumberField
+              label={c.actualWeight}
+              value={weight}
+              suffix="kg"
+              step={0.1}
+              icon={Scale}
+              onChange={setWeight}
+            />
+            <NumberField label={c.width} value={width} suffix="cm" icon={Ruler} onChange={setWidth} />
+            <NumberField label={c.height} value={height} suffix="cm" icon={Ruler} onChange={setHeight} />
+            <NumberField label={c.depth} value={depth} suffix="cm" icon={Ruler} onChange={setDepth} />
+            <NumberField
+              label={c.items}
+              value={items}
+              suffix="×"
+              min={1}
+              icon={PackageCheck}
+              onChange={(v) => setItems(Math.max(1, Math.round(v)))}
+            />
+
+            {/* Tariff select */}
+            <label className="block">
               <span className="flex items-center gap-1.5 text-white/45 text-xs font-medium mb-2">
                 <Truck size={12} className="text-[#FF6500]" />
                 {c.tariff}
               </span>
               <select
                 value={rate}
-                onChange={(event) => setRate(Number(event.target.value))}
-                className="input-premium w-full px-4 py-3 text-sm appearance-none"
+                onChange={(e) => setRate(Number(e.target.value))}
+                className="input-premium w-full px-4 py-3 text-sm appearance-none cursor-pointer"
               >
-                {rates.map((option) => (
-                  <option key={option} value={option}>
-                    GBP {option.toFixed(2)} / kg
+                {rates.map((r) => (
+                  <option key={r} value={r}>
+                    GBP {r.toFixed(2)} / kg
                   </option>
                 ))}
               </select>
@@ -262,35 +273,67 @@ export default function VolumetricCalculator() {
           </div>
         </div>
 
-        <div className="border-t lg:border-t-0 lg:border-l border-white/10 bg-[#060606] p-5 sm:p-7 flex flex-col justify-between gap-6">
-          <div>
-            <p className="text-white/35 text-xs font-medium mb-2">{c.resultTitle}</p>
-            <div className="flex items-end justify-between gap-4 mb-5">
-              <div>
-                <p className="text-[#FF6500] text-4xl font-black leading-none">
-                  {result.chargeableWeight.toFixed(1)}
-                </p>
-                <p className="text-white/35 text-xs mt-1">{c.chargeableWeight}</p>
-              </div>
-              <span className="px-3 py-1.5 rounded-full bg-[#FF6500]/10 border border-[#FF6500]/20 text-[#FF6500] text-xs font-medium">
+        {/* Section divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+
+        {/* ── Results section ── */}
+        <div className="p-6 sm:p-8 bg-[#060606]">
+          <p className="text-white/30 text-[10px] font-semibold tracking-[0.22em] uppercase mb-5">
+            {c.resultTitle}
+          </p>
+
+          {/* 4 metric cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+            <div className="bg-[#0e0e0e] border border-[#1c1c1c] rounded-2xl p-4 text-center">
+              <p className="text-white/35 text-[11px] mb-2.5">{c.totalActual}</p>
+              <p className="text-white font-bold text-xl tabular-nums leading-none">
+                {result.actualWeight.toFixed(1)}
+              </p>
+              <p className="text-white/25 text-xs mt-1.5">kg</p>
+            </div>
+
+            <div className="bg-[#0e0e0e] border border-[#1c1c1c] rounded-2xl p-4 text-center">
+              <p className="text-white/35 text-[11px] mb-2.5">{c.totalVolume}</p>
+              <p className="text-white font-bold text-xl tabular-nums leading-none">
+                {result.volumeCubicMeters.toFixed(3)}
+              </p>
+              <p className="text-white/25 text-xs mt-1.5">m³</p>
+            </div>
+
+            <div className="bg-[#0e0e0e] border border-[#1c1c1c] rounded-2xl p-4 text-center">
+              <p className="text-white/35 text-[11px] mb-2.5">{c.volumetricWeight}</p>
+              <p className="text-white font-bold text-xl tabular-nums leading-none">
+                {result.volumetricWeight.toFixed(1)}
+              </p>
+              <p className="text-white/25 text-xs mt-1.5">kg</p>
+            </div>
+
+            {/* Chargeable — gold highlight */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FF6500]/12 to-[#FF6500]/5 border border-[#FF6500]/30 rounded-2xl p-4 text-center">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF6500]/50 to-transparent" />
+              <p className="text-[#FF6500]/60 text-[11px] mb-2.5">{c.chargeableWeight}</p>
+              <p className="text-[#FF6500] font-black text-2xl tabular-nums leading-none">
+                {result.chargeableWeight.toFixed(1)}
+              </p>
+              <span className="inline-block mt-2 px-2 py-0.5 rounded-full bg-[#FF6500]/10 border border-[#FF6500]/20 text-[#FF6500] text-[10px] font-medium">
                 {result.basis}
               </span>
             </div>
-
-            <div className="space-y-3">
-              <ResultMetric label={c.totalActual} value={`${result.actualWeight.toFixed(1)} kg`} />
-              <ResultMetric label={c.totalVolume} value={`${result.volumeCubicMeters.toFixed(3)} m3`} />
-              <ResultMetric label={c.volumetricWeight} value={`${result.volumetricWeight.toFixed(1)} kg`} />
-              <ResultMetric label={c.guidePrice} value={currency.format(result.guidePrice)} />
-            </div>
           </div>
 
-          <div>
-            <p className="text-white/30 text-xs leading-relaxed mb-2">{c.formula}</p>
-            <p className="text-white/25 text-[11px] leading-relaxed mb-4">{c.note}</p>
+          {/* Guide price + formula + CTA */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
+            <div>
+              <p className="text-white/35 text-xs mb-1.5">{c.guidePrice}</p>
+              <p className="text-white text-3xl font-bold tabular-nums">
+                {currency.format(result.guidePrice)}
+              </p>
+              <p className="text-white/20 text-xs mt-1">{c.formula}</p>
+              <p className="text-white/18 text-xs mt-2 max-w-sm leading-relaxed">{c.note}</p>
+            </div>
             <Link
               href="/contact"
-              className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+              className="btn-gold inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold flex-shrink-0"
             >
               {c.cta}
               <ArrowRight size={14} />

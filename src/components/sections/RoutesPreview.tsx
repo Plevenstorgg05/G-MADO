@@ -54,9 +54,9 @@ export default function RoutesPreview() {
           className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 sm:mb-14 gap-4 sm:gap-6"
         >
           <div>
-            <p className="text-[#FF6500] text-xs font-semibold tracking-[0.25em] uppercase mb-3">{t.routes.badge}</p>
+            <span className="section-label">{t.routes.badge}</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">{t.routes.title}</h2>
-            <p className="text-white/40 text-base mt-3 max-w-lg leading-relaxed">{t.routes.subtitle}</p>
+            <p className="text-white/60 text-base mt-3 max-w-lg leading-relaxed">{t.routes.subtitle}</p>
           </div>
           <Link
             href="/routes"
@@ -93,7 +93,7 @@ export default function RoutesPreview() {
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-[#111] border border-[#1a1a1a] hover:border-[#FF650020] transition-colors group"
                 >
                   <MapPin size={13} className="text-[#FF6500] flex-shrink-0" />
-                  <span className="text-white/70 text-sm group-hover:text-white transition-colors">
+                  <span className="text-white/75 text-sm group-hover:text-white transition-colors">
                     {language === "bg" ? city.bg : city.en}
                   </span>
                 </motion.div>
@@ -182,7 +182,7 @@ export default function RoutesPreview() {
                   className="flex items-center gap-2.5 p-3 rounded-xl bg-[#111] border border-[#1a1a1a] hover:border-[#FF650020] transition-colors group"
                 >
                   <MapPin size={13} className="text-[#FF6500] flex-shrink-0" />
-                  <span className="text-white/70 text-sm group-hover:text-white transition-colors">
+                  <span className="text-white/75 text-sm group-hover:text-white transition-colors">
                     {language === "bg" ? city.bg : city.en}
                   </span>
                 </motion.div>
@@ -203,7 +203,7 @@ export default function RoutesPreview() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 py-5 px-6 bg-[#0a0a0a] border border-[#1a1a1a] rounded-2xl"
         >
-          <p className="text-white/40 text-sm text-center sm:text-left">
+          <p className="text-white/60 text-sm text-center sm:text-left">
             {t.routes.dont_see_town} {t.routes.contact_us_msg}
           </p>
           <a
